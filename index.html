@@ -1,576 +1,240 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VetPati Veteriner Hekim Muayenehanesi | İskenderun</title>
-  <style>
-    :root {
-      --bg: #f6f8f7;
-      --surface: #ffffff;
-      --primary: #146c5c;
-      --primary-dark: #0d4b40;
-      --accent: #e88d3f;
-      --text: #1c2826;
-      --muted: #5a6b68;
-      --border: #e2e8e6;
-      --shadow: 0 12px 32px rgba(20, 108, 92, 0.08);
-      --radius: 18px;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vetpati's Veteriner Hekim Muayenehanesi | İskenderun</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #f8fafc; color: #1e293b; line-height: 1.65; scroll-behavior: smooth; }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+        /* Üst Bilgi & Acil Şerit */
+        .top-bar { background-color: #064e3b; color: #ecfdf5; padding: 8px 5%; font-size: 0.9rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+        .top-bar a { color: #a7f3d0; text-decoration: none; font-weight: 600; }
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
+        /* Üst Menü */
+        header { background-color: #ffffff; box-shadow: 0 2px 10px rgba(0,0,0,0.06); padding: 14px 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
+        .logo-area { display: flex; align-items: center; gap: 12px; }
+        .logo-area img { height: 48px; width: 48px; object-fit: cover; border-radius: 10px; }
+        .logo-area h1 { font-size: 1.2rem; color: #0f766e; font-weight: 700; }
+        nav { display: flex; flex-wrap: wrap; gap: 18px; }
+        nav a { text-decoration: none; color: #334155; font-weight: 600; font-size: 0.95rem; transition: color 0.25s; }
+        nav a:hover { color: #0f766e; }
 
-    a { text-decoration: none; color: inherit; }
-    img, video { display: block; max-width: 100%; }
+        /* Hero & Tek Slayt Alanı */
+        .hero { background: linear-gradient(135deg, #0f766e 0%, #115e59 100%); color: white; padding: 55px 5%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 35px; }
+        .hero-text { flex: 1; min-width: 300px; max-width: 620px; }
+        .badge { display: inline-block; background: rgba(255,255,255,0.16); color: #f0fdfa; padding: 6px 14px; border-radius: 999px; font-size: 0.88rem; margin-bottom: 14px; font-weight: 600; }
+        .hero-text h2 { font-size: 2.2rem; margin-bottom: 15px; line-height: 1.2; }
+        .hero-text p { font-size: 1.08rem; margin-bottom: 24px; color: #e2e8f0; }
 
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
+        .btn-group { display: flex; flex-wrap: wrap; gap: 14px; }
+        .btn { padding: 12px 22px; border-radius: 8px; text-decoration: none; font-weight: 600; display: inline-block; transition: transform 0.2s, opacity 0.2s; }
+        .btn:hover { transform: translateY(-2px); opacity: 0.96; }
+        .btn-call { background-color: #ffffff; color: #0f766e; }
+        .btn-wa { background-color: #25D366; color: #ffffff; }
+        .btn-outline { border: 1.5px solid rgba(255,255,255,0.65); color: #ffffff; }
 
-    .nav-wrap {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 12px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
+        /* Tek Slayt Video Vitrini */
+        .hero-slide { flex: 1; min-width: 280px; max-width: 360px; margin: 0 auto; }
+        .slide-frame { background: #000; border-radius: 16px; overflow: hidden; box-shadow: 0 18px 35px rgba(0,0,0,0.28); border: 4px solid rgba(255,255,255,0.25); }
+        .slide-frame video { width: 100%; height: 420px; object-fit: cover; display: block; }
+        .slide-caption { background: #0d9488; color: #ffffff; text-align: center; padding: 10px; font-size: 0.95rem; font-weight: 600; }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+        /* Anlaşmalı Otopark & Trafik Rahatlığı Bandı */
+        .parking-banner { background: #fffbeb; border: 1px solid #fde68a; border-left: 6px solid #d97706; padding: 22px 5%; margin: 30px 5%; border-radius: 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
+        .parking-content { flex: 2; min-width: 280px; }
+        .parking-content h3 { color: #92400e; font-size: 1.2rem; margin-bottom: 6px; }
+        .parking-content p { color: #78350f; font-size: 0.98rem; }
+        .parking-visual { flex: 1; min-width: 220px; max-width: 300px; }
+        .parking-visual img { width: 100%; height: 145px; object-fit: cover; border-radius: 10px; display: block; }
 
-    .brand-logo {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid var(--primary);
-      background: #fff;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-    }
+        /* Genel Bölüm Stilleri */
+        .section { padding: 48px 5%; }
+        .section-title { text-align: center; font-size: 1.85rem; color: #0f766e; margin-bottom: 32px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+        .card { background: #ffffff; padding: 22px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.04); border-top: 4px solid #0f766e; }
+        .card h3 { color: #0f766e; margin-bottom: 10px; font-size: 1.18rem; }
+        .card p { color: #475569; font-size: 0.95rem; }
+        .card-img { width: 100%; height: 210px; object-fit: cover; border-radius: 8px; margin-bottom: 14px; display: block; }
 
-    .brand-title {
-      font-weight: 800;
-      font-size: 1.05rem;
-      color: var(--primary-dark);
-      line-height: 1.2;
-    }
+        /* Acil Durum Kutusu */
+        .emergency-box { background: #fef2f2; border: 1px solid #fecaca; border-left: 6px solid #dc2626; border-radius: 12px; padding: 24px; margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
+        .emergency-box h3 { color: #991b1b; font-size: 1.2rem; margin-bottom: 6px; }
+        .emergency-box p { color: #7f1d1d; font-size: 0.96rem; }
+        .emergency-img { width: 220px; height: 130px; object-fit: cover; border-radius: 8px; }
 
-    .brand-sub {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
+        /* SSS Bölümü */
+        .faq-list { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+        .faq-item { background: #ffffff; border-radius: 10px; padding: 18px 22px; box-shadow: 0 3px 10px rgba(0,0,0,0.04); border-left: 4px solid #0d9488; }
+        .faq-item h4 { color: #0f172a; font-size: 1.05rem; margin-bottom: 6px; }
+        .faq-item p { color: #475569; font-size: 0.95rem; }
 
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      font-size: 0.92rem;
-      font-weight: 600;
-    }
+        /* İletişim Kutusu */
+        .contact-box { background: #ffffff; padding: 34px; border-radius: 14px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); text-align: center; max-width: 860px; margin: 0 auto; }
+        .contact-box p { margin: 10px 0; font-size: 1.02rem; color: #334155; }
+        .social-links { margin-top: 18px; display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+        .social-btn { background: #f1f5f9; color: #0f766e; padding: 10px 18px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.92rem; }
+        .social-btn:hover { background: #ccfbf1; }
 
-    nav a:hover { color: var(--primary); }
+        footer { background: #0f172a; color: #cbd5e1; text-align: center; padding: 24px 5%; margin-top: 40px; font-size: 0.9rem; }
 
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 20px;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 0.92rem;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-      cursor: pointer;
-      border: none;
-    }
-
-    .btn:hover { transform: translateY(-2px); }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      box-shadow: 0 8px 20px rgba(20, 108, 92, 0.22);
-    }
-
-    .btn-primary:hover { background: var(--primary-dark); }
-
-    .btn-accent {
-      background: var(--accent);
-      color: #fff;
-      box-shadow: 0 8px 20px rgba(232, 141, 63, 0.25);
-    }
-
-    .btn-outline {
-      background: #fff;
-      color: var(--primary-dark);
-      border: 1.5px solid var(--border);
-    }
-
-    .hero {
-      max-width: 1140px;
-      margin: 28px auto 0;
-      padding: 0 20px;
-    }
-
-    .hero-card {
-      background: linear-gradient(135deg, #0f5146 0%, #1b7867 100%);
-      color: #fff;
-      border-radius: 26px;
-      padding: 36px;
-      display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      gap: 28px;
-      align-items: center;
-      box-shadow: var(--shadow);
-      overflow: hidden;
-    }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255,255,255,0.14);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 14px;
-    }
-
-    .hero h1 {
-      font-size: clamp(1.7rem, 3.2vw, 2.5rem);
-      line-height: 1.18;
-      margin-bottom: 14px;
-    }
-
-    .hero p {
-      color: rgba(255,255,255,0.9);
-      font-size: 1rem;
-      margin-bottom: 22px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .hero-logo-box {
-      background: #fff;
-      border-radius: 22px;
-      padding: 20px;
-      text-align: center;
-      color: var(--text);
-      box-shadow: 0 16px 32px rgba(0,0,0,0.16);
-      animation: floatSlow 4s ease-in-out infinite;
-    }
-
-    .hero-logo-box img {
-      width: 150px;
-      height: 150px;
-      object-fit: contain;
-      margin: 0 auto 10px;
-      border-radius: 50%;
-    }
-
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-6px); }
-    }
-
-    section {
-      max-width: 1140px;
-      margin: 56px auto 0;
-      padding: 0 20px;
-    }
-
-    .sec-head {
-      margin-bottom: 22px;
-    }
-
-    .sec-head h2 {
-      font-size: 1.6rem;
-      color: var(--primary-dark);
-      margin-bottom: 6px;
-    }
-
-    .sec-head p {
-      color: var(--muted);
-      font-size: 0.96rem;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-      box-shadow: var(--shadow);
-      transition: transform 0.22s ease;
-    }
-
-    .card:hover { transform: translateY(-4px); }
-
-    .card h3 {
-      font-size: 1.1rem;
-      color: var(--primary-dark);
-      margin-bottom: 8px;
-    }
-
-    .card p {
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    .media-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 22px;
-    }
-
-    .photo-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: var(--shadow);
-    }
-
-    .photo-card img, .photo-card video {
-      width: 100%;
-      height: 300px;
-      object-fit: cover;
-    }
-
-    .photo-body {
-      padding: 18px;
-    }
-
-    .photo-body h3 {
-      font-size: 1.08rem;
-      color: var(--primary-dark);
-      margin-bottom: 6px;
-    }
-
-    .photo-body p {
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .social-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-
-    .video-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
-    }
-
-    .info-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 26px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 28px;
-      box-shadow: var(--shadow);
-    }
-
-    .info-list li {
-      list-style: none;
-      padding: 8px 0;
-      border-bottom: 1px dashed var(--border);
-      font-size: 0.95rem;
-    }
-
-    .info-list li:last-child { border-bottom: none; }
-
-    .alert-note {
-      margin-top: 14px;
-      background: #fff7ed;
-      border-left: 4px solid var(--accent);
-      padding: 12px 14px;
-      border-radius: 10px;
-      font-size: 0.9rem;
-      color: #7c3f0c;
-    }
-
-    .form-group {
-      margin-bottom: 12px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 0.88rem;
-      font-weight: 600;
-      margin-bottom: 5px;
-      color: var(--text);
-    }
-
-    .form-group input,
-    .form-group textarea {
-      width: 100%;
-      padding: 11px 13px;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 0.92rem;
-      background: #fbfcfc;
-    }
-
-    .form-group input:focus,
-    .form-group textarea:focus {
-      outline: none;
-      border-color: var(--primary);
-      background: #fff;
-    }
-
-    footer {
-      margin-top: 64px;
-      background: var(--primary-dark);
-      color: #fff;
-      padding: 28px 20px;
-      text-align: center;
-      font-size: 0.9rem;
-    }
-
-    .footer-inner {
-      max-width: 1140px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .footer-logo {
-      width: 54px;
-      height: 54px;
-      border-radius: 50%;
-      object-fit: cover;
-      background: #fff;
-      padding: 2px;
-    }
-
-    @media (max-width: 860px) {
-      .hero-card, .grid-3, .media-grid, .video-grid, .info-box {
-        grid-template-columns: 1fr;
-      }
-      nav { display: none; }
-      .hero-card { padding: 24px; }
-    }
-  </style>
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 12px; }
+            .hero-text h2 { font-size: 1.75rem; }
+            .emergency-img { width: 100%; height: 170px; }
+        }
+    </style>
 </head>
 <body>
 
-  <header>
-    <div class="nav-wrap">
-      <a href="#ust" class="brand">
-        <img src="logo.jpg" alt="VetPati Logo" class="brand-logo" onerror="this.style.display='none'" />
-        <div>
-          <div class="brand-title">VetPati</div>
-          <div class="brand-sub">Veteriner Hekim Muayenehanesi • İskenderun</div>
-        </div>
-      </a>
-      <nav>
-        <a href="#hizmetler">Hizmetler</a>
-        <a href="#ekip">Ekibimiz & Klinik</a>
-        <a href="#sosyal">Sosyal Medya</a>
-        <a href="#iletisim">İletişim & Form</a>
-      </nav>
-      <a href="tel:05058307969" class="btn btn-primary">0505 830 79 69</a>
-    </div>
-  </header>
-
-  <main id="ust">
-    <div class="hero">
-      <div class="hero-card">
-        <div>
-          <div class="hero-badge">🐾 İskenderun / Hatay • Her Gün 09:00 – 22:00</div>
-          <h1>Can Dostlarınız İçin Güvenli, Şefkatli ve Profesyonel Veteriner Bakımı</h1>
-          <p>
-            VetPati Veteriner Hekim Muayenehanesi olarak kedi ve köpek dostlarımızın koruyucu hekimlik,
-            muayene, teşhis ve günlük sağlık ihtiyaçlarında yanınızdayız.
-          </p>
-          <div class="hero-actions">
-            <a href="tel:05058307969" class="btn btn-accent">Hemen Ara</a>
-            <a href="https://wa.me/905058307969" target="_blank" rel="noopener" class="btn btn-outline">WhatsApp İletişim</a>
-            <a href="https://yandex.com.tr/maps/?pt=36.588425,36.168599&z=16&l=map" target="_blank" rel="noopener" class="btn btn-outline">Yandex Haritada Aç</a>
-          </div>
-        </div>
-
-        <div class="hero-logo-box">
-          <img src="logo.jpg" alt="VetPati Veteriner Hekim Muayenehanesi Logosu" onerror="this.alt='VetPati Logo'" />
-          <strong>VetPati’s</strong>
-          <div style="font-size:0.82rem; color:#5a6b68;">Veteriner Hekim Muayenehanesi</div>
-        </div>
-      </div>
+    <div class="top-bar">
+        <span>📍 İskenderun / Hatay • Anlaşmalı <strong>Kanat Otopark</strong> ile Park Derdi Yok</span>
+        <span>📞 İletişim: <a href="tel:+905058307969">0505 830 79 69</a></span>
     </div>
 
-    <section id="hizmetler">
-      <div class="sec-head">
-        <h2>Klinik Hizmetlerimiz</h2>
-        <p>Dostlarınızın sağlığı ve konforu için kapsamlı muayene ve danışmanlık desteği.</p>
-      </div>
-      <div class="grid-3">
-        <div class="card">
-          <h3>Genel Muayene & Koruyucu Hekimlik</h3>
-          <p>Düzenli sağlık kontrolleri, aşı takvimleri, parazit uygulamaları ve beslenme danışmanlığı.</p>
+    <header>
+        <div class="logo-area">
+            <img src="logo.jpg" alt="Vetpati's Veteriner Hekim Muayenehanesi Logo" onerror="this.style.display='none'">
+            <h1>Vetpati's Veteriner Hekim Muayenehanesi</h1>
         </div>
-        <div class="card">
-          <h3>Teşhis & Klinik Uygulamalar</h3>
-          <p>Donanımlı muayene alanında hızlı değerlendirme, tedavi planlaması ve takip süreçleri.</p>
-        </div>
-        <div class="card">
-          <h3>09:00 – 22:00 Açık & Acil Bilgilendirme</h3>
-          <p>Haftanın her günü 09:00 – 22:00 saatleri arasında hizmet veriyor; acil durumlarda telefonla ön bilgi almanızı öneriyoruz.</p>
-        </div>
-      </div>
-    </section>
+        <nav>
+            <a href="#hizmetler">Hizmetler</a>
+            <a href="#klinik">Kliniğimiz</a>
+            <a href="#sss">Sıkça Sorulanlar</a>
+            <a href="#iletisim">İletişim</a>
+        </nav>
+    </header>
 
-    <section id="ekip">
-      <div class="sec-head">
-        <h2>Ekibimiz, Kliniğimiz ve Patili Dostlarımız</h2>
-        <p>Sıcak, düzenli ve dost canlısı muayene ortamımızdan kareler.</p>
-      </div>
-      <div class="media-grid">
-        <article class="photo-card">
-          <img src="hekim.jpg" alt="VetPati Veteriner Hekimi" />
-          <div class="photo-body">
-            <h3>Veteriner Hekimimiz</h3>
-            <p>Klinik muayene, teşhis ve tedavi süreçlerinde dostlarınıza özenli yaklaşım.</p>
-          </div>
-        </article>
-
-        <article class="photo-card">
-          <img src="ekip.jpg" alt="VetPati Klinik Ekibi" />
-          <div class="photo-body">
-            <h3>Klinik Ekibimiz</h3>
-            <p>Güler yüzlü ve deneyimli ekibimizle hem patili dostlarımızı hem sizi rahat ettiriyoruz.</p>
-          </div>
-        </article>
-
-        <article class="photo-card">
-          <img src="muayene.jpg" alt="VetPati Muayene ve Uygulama Alanı" />
-          <div class="photo-body">
-            <h3>Temiz ve Donanımlı Muayene Alanı</h3>
-            <p>Hijyen standartlarına uygun, düzenli ve işlevsel klinik uygulama bölümü.</p>
-          </div>
-        </article>
-
-        <article class="photo-card">
-          <img src="pati-kedi.jpg" alt="VetPati Dostlarımız" />
-          <div class="photo-body">
-            <h3>Mutlu Patiler</h3>
-            <p>Kliniğimizi ziyaret eden sevimli dostlarımızla her gün yeni anılar biriktiriyoruz.</p>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="sosyal">
-      <div class="sec-head">
-        <h2>Sosyal Medya ve Videolar</h2>
-        <p>Güncel paylaşımlarımızı ve videolarımızı sosyal medya hesaplarımızdan takip edebilirsiniz.</p>
-      </div>
-
-      <div class="social-bar">
-        <a href="https://www.instagram.com/" target="_blank" rel="noopener" class="btn btn-primary">Instagram</a>
-        <a href="https://www.tiktok.com/" target="_blank" rel="noopener" class="btn btn-outline">TikTok</a>
-        <a href="https://www.facebook.com/" target="_blank" rel="noopener" class="btn btn-outline">Facebook</a>
-      </div>
-
-      <div class="video-grid">
-        <div class="photo-card">
-          <video controls preload="metadata" poster="pati-kedi.jpg">
-            <source src="video1.mp4" type="video/mp4" />
-            Tarayıcınız video oynatmayı desteklemiyor.
-          </video>
-          <div class="photo-body">
-            <h3>Klinik Videosu 1</h3>
-            <p>Sosyal medyadan eklediğiniz klinik veya dostlarımızın videosunu `video1.mp4` olarak klasöre ekleyebilirsiniz.</p>
-          </div>
-        </div>
-
-        <div class="photo-card">
-          <video controls preload="metadata" poster="ekip.jpg">
-            <source src="video2.mp4" type="video/mp4" />
-            Tarayıcınız video oynatmayı desteklemiyor.
-          </video>
-          <div class="photo-body">
-            <h3>Klinik Videosu 2</h3>
-            <p>İkinci videonuzu `video2.mp4` adıyla aynı klasöre bırakarak doğrudan oynatabilirsiniz.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="iletisim">
-      <div class="sec-head">
-        <h2>İletişim, Randevu Talebi ve Çalışma Saatleri</h2>
-        <p>İskenderun / Hatay’daki muayenehanemize ulaşın veya doğrudan mesaj bırakın.</p>
-      </div>
-      <div class="info-box">
-        <div>
-          <ul class="info-list">
-            <li><strong>Klinik:</strong> VetPati Veteriner Hekim Muayenehanesi</li>
-            <li><strong>Konum:</strong> İskenderun / Hatay</li>
-            <li><strong>Çalışma Saatleri:</strong> Her Gün 09:00 – 22:00</li>
-            <li><strong>Telefon / WhatsApp:</strong> <a href="tel:05058307969">0505 830 79 69</a></li>
-            <li><strong>E-posta:</strong> <a href="mailto:vetpativeteriner@gmail.com">vetpativeteriner@gmail.com</a></li>
-            <li><strong>Koordinatlar:</strong> 36.168599, 36.588425</li>
-          </ul>
-          <div class="alert-note">
-            <strong>Acil Durum Bilgilendirmesi:</strong> Acil müdahale gerektiren durumlarda yola çıkmadan önce <strong>0505 830 79 69</strong> numarasından arayarak müsaitlik ve yönlendirme alınız.
-          </div>
-          <div style="margin-top:16px; display:flex; flex-wrap:wrap; gap:10px;">
-            <a href="https://yandex.com.tr/maps/?pt=36.588425,36.168599&z=16&l=map" target="_blank" rel="noopener" class="btn btn-outline">Yandex Haritalar’da Gör</a>
-            <a href="tel:05058307969" class="btn btn-accent">Hemen Ara</a>
-          </div>
-        </div>
-
-        <div>
-          <h3 style="color:var(--primary-dark); margin-bottom:10px;">Bize Mesaj Gönderin</h3>
-          <form action="https://formsubmit.co/vetpativeteriner@gmail.com" method="POST">
-            <input type="hidden" name="_subject" value="VetPati Web Sitesi Yeni Mesaj" />
-            <input type="hidden" name="_captcha" value="false" />
-            <div class="form-group">
-              <label for="ad">Adınız Soyadınız</label>
-              <input id="ad" name="ad_soyad" type="text" required placeholder="Adınız Soyadınız" />
+    <section class="hero">
+        <div class="hero-text">
+            <span class="badge">🐾 İskenderun'da Dostlarınıza Özel Sağlık Desteği</span>
+            <h2>Dostlarınız İçin Güvenilir Veteriner Bakımı</h2>
+            <p>Vetpati's Veteriner Hekim Muayenehanesi olarak kedi, köpek ve evcil dostlarınızın sağlığı ve konforu için muayene, aşılama, koruyucu hekimlik ve danışmanlık hizmetleri sunuyoruz.</p>
+            <div class="btn-group">
+                <a href="tel:+905058307969" class="btn btn-call">Hemen Ara: 0505 830 79 69</a>
+                <a href="https://wa.me/905058307969" target="_blank" class="btn btn-wa">WhatsApp ile Yaz</a>
+                <a href="#iletisim" class="btn btn-outline">Konum & Otopark</a>
             </div>
-            <div class="form-group">
-              <label for="telefon">Telefon Numaranız</label>
-              <input id="telefon" name="telefon" type="tel" required placeholder="05xx xxx xx xx" />
+        </div>
+
+        <!-- Tek Slayt / Tanıtım Video Alanı -->
+        <div class="hero-slide">
+            <div class="slide-frame">
+                <video autoplay loop muted playsinline>
+                    <source src="video_1.mp4" type="video/mp4">
+                    Tarayıcınız video etiketini desteklemiyor.
+                </video>
+                <div class="slide-caption">Vetpati's Veteriner Hekim Muayenehanesi • Mutlu Patiler</div>
             </div>
-            <div class="form-group">
-              <label for="mesaj">Dostumuzun Türü ve Mesajınız</label>
-              <textarea id="mesaj" name="mesaj" rows="4"
+        </div>
+    </section>
+
+    <!-- Anlaşmalı Otopark Vurgusu -->
+    <div class="parking-banner">
+        <div class="parking-content">
+            <h3>🅿️ Trafiği ve Park Yerini Dert Etmeyin!</h3>
+            <p><strong>Park Yeri Aramakla Vakit Kaybetmeyin: Kanat Otopark Anlaşmamızla Aracınız Güvende, Aklınız Dostunuzda Kalsın!</strong> İskenderun trafiğinde park yeri aramadan gönül rahatlığıyla muayenehanemize ulaşabilirsiniz.</p>
+        </div>
+        <div class="parking-visual">
+            <img src="otopark-kanat.jpg" alt="Kanat Otopark Anlaşmalı Park Alanı" onerror="this.src='pati-kedi.jpg'; this.onerror=function(){this.style.display='none';};">
+        </div>
+    </div>
+
+    <section id="hizmetler" class="section">
+        <h2 class="section-title">Hizmetlerimiz</h2>
+        <div class="grid">
+            <div class="card">
+                <img src="pati-kedi.jpg" alt="Genel Muayene ve Takip" class="card-img" onerror="this.style.display='none'">
+                <h3>Genel Muayene & Takip</h3>
+                <p>Kedi, köpek ve evcil dostlarınız için detaylı klinik muayene, teşhis ve düzenli sağlık kontrolleri.</p>
+            </div>
+            <div class="card">
+                <img src="muayene.jpg" alt="Aşılama ve Parazit Kontrolü" class="card-img" onerror="this.style.display='none'">
+                <h3>Aşılama & Parazit Kontrolü</h3>
+                <p>Yaşa ve yaşam koşullarına uygun koruyucu aşı programları ile iç-dış parazit uygulamaları.</p>
+            </div>
+            <div class="card">
+                <img src="ekip.jpg" alt="Beslenme ve Bakım Danışmanlığı" class="card-img" onerror="this.style.display='none'">
+                <h3>Beslenme & Bakım Danışmanlığı</h3>
+                <p>Dostlarınızın gelişimine, yaşına ve günlük ihtiyaçlarına yönelik pratik bakım ve beslenme önerileri.</p>
+            </div>
+            <div class="card">
+                <img src="hekim.jpg" alt="Mikroçip ve Kimliklendirme" class="card-img" onerror="this.style.display='none'">
+                <h3>Mikroçip & Kimliklendirme</h3>
+                <p>Yasal kayıt işlemleri, pasaport düzenleme ve seyahat öncesi sağlık kontrolleri.</p>
+            </div>
+        </div>
+
+        <!-- Acil Müdahale & Ulaşım Desteği -->
+        <div class="emergency-box">
+            <div>
+                <h3>🚨 Acil Durum & Randevu Bilgilendirmesi</h3>
+                <p>Ani gelişen rahatsızlıklarda veya durum değerlendirmesi için vakit kaybetmeden <strong>0505 830 79 69</strong> numaralı hattan ya da WhatsApp üzerinden bize ulaşabilirsiniz.</p>
+            </div>
+            <img src="acil-destek.jpg" alt="Acil Veteriner Desteği" class="emergency-img" onerror="this.src='hekim.jpg'; this.onerror=function(){this.style.display='none';};">
+        </div>
+    </section>
+
+    <section id="klinik" class="section" style="padding-top: 10px;">
+        <h2 class="section-title">Vetpati's Veteriner Hekim Muayenehanesi'nden Kareler</h2>
+        <div class="grid">
+            <div class="card">
+                <img src="hekim.jpg" alt="Hekim Kadrosu" class="card-img" onerror="this.style.display='none'">
+                <h3>Özenli Hekim Yaklaşımı</h3>
+                <p>Dostlarımızın sağlığını ve konforunu ön planda tutan titiz ve güvenilir veteriner hekimlik hizmeti.</p>
+            </div>
+            <div class="card">
+                <img src="muayene.jpg" alt="Muayene Alanı" class="card-img" onerror="this.style.display='none'">
+                <h3>Temiz ve Sakin Ortam</h3>
+                <p>Hijyenik, düzenli ve dostlarımızın stresini en aza indirmeye yönelik muayene alanı.</p>
+            </div>
+            <div class="card">
+                <img src="ekip.jpg" alt="Klinik Ekibi" class="card-img" onerror="this.style.display='none'">
+                <h3>Güler Yüzlü İletişim</h3>
+                <p>Her adımda sizi bilgilendiren, sorularınızı içtenlikle yanıtlayan destekleyici ekip.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="sss" class="section" style="background: #f1f5f9;">
+        <h2 class="section-title">Sıkça Sorulan Sorular</h2>
+        <div class="faq-list">
+            <div class="faq-item">
+                <h4>Anlaşmalı Kanat Otopark'tan nasıl yararlanabilirim?</h4>
+                <p>Kliniğimize gelirken aracınızı anlaşmalı <strong>Kanat Otopark</strong> alanına bırakabilir, park yeri arama stresine girmeden muayenehanemize geçebilirsiniz.</p>
+            </div>
+            <div class="faq-item">
+                <h4>Gelmeden önce randevu almam gerekir mi?</h4>
+                <p>Yoğunluk durumuna göre bekleme sürenizi azaltmak için gelmeden önce telefon veya WhatsApp üzerinden bize yazabilirsiniz.</p>
+            </div>
+            <div class="faq-item">
+                <h4>Dostumu getirirken nelere dikkat etmeliyim?</h4>
+                <p>Kediler için güvenli taşıma çantası, köpekler için tasma kullanmanız ve varsa eski aşı/sağlık kayıtlarını yanınızda getirmeniz muayene sürecini kolaylaştırır.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="iletisim" class="section">
+        <h2 class="section-title">İletişim & Konum</h2>
+        <div class="contact-box">
+            <h3>Vetpati's Veteriner Hekim Muayenehanesi</h3>
+            <p>📍 <strong>Adres / Bölge:</strong> İskenderun / Hatay</p>
+            <p>🅿️ <strong>Otopark Bilgisi:</strong> Anlaşmalı <strong>Kanat Otopark</strong> imkanı mevcuttur</p>
+            <p>📞 <strong>Telefon / WhatsApp:</strong> <a href="tel:+905058307969" style="color:#0f766e; font-weight:600; text-decoration:none;">0505 830 79 69</a></p>
+            <p>✉️ <strong>E-posta:</strong> <a href="mailto:info@vetpatis.com" style="color:#0f766e; font-weight:600; text-decoration:none;">info@vetpatis.com</a> <em>(Kendi mail adresinizle değiştirebilirsiniz)</em></p>
+
+            <div class="social-links">
+                <a href="https://wa.me/905058307969" target="_blank" class="social-btn">💬 WhatsApp Hattı</a>
+                <a href="mailto:info@vetpatis.com" class="social-btn">✉️ E-posta Gönder</a>
+                <a href="https://maps.google.com/?q=Iskenderun+Hatay" target="_blank" class="social-btn">🗺️ Haritada Aç</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Vetpati's Veteriner Hekim Muayenehanesi — Tüm Hakları Saklıdır.</p>
+    </footer>
+
+</body>
+</html>
